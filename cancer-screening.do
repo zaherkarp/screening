@@ -1,5 +1,14 @@
 clear all
-use "...\analysis.dta"    
+* The study dataset is not in this repository. datadir is the folder that holds
+* analysis.dta on your own machine. It is a setting, and not a path written into
+* the use command, so that nobody's storage location ends up in a public file.
+* To point at your copy, run this before the script:
+*     global datadir "path/to/your/folder"
+* If datadir is not set, Stata looks in the current working directory. The
+* clear all above does not erase globals, so a value set beforehand survives.
+if "$datadir" == "" global datadir "."
+* The forward slash works in Stata on Windows, Mac and Linux.
+use "$datadir/analysis.dta"
 ***CREATE VARIABLES***
 *Care model-integrated versus usual
 capture label drop integratedlab
